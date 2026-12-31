@@ -5,7 +5,7 @@ import { PublicationStats } from './PublicationsStats';
 const BIBBASE_URL =
   'https://bibbase.org/show?bib=https%3A%2F%2Fbibbase.org%2Fzotero-group%2Ftobiashaposan%2F6590780';
 
-// ponytail: wall clock, not real load progress. Raise it if BibBase gets slower.
+// Wall clock, not real load progress. Raise it if BibBase gets slower.
 const LOAD_TIMEOUT_MS = 15000;
 
 export function PublicationsPage() {
@@ -42,11 +42,6 @@ export function PublicationsPage() {
           <h1 className="text-white mb-4">
             Publications
           </h1>
-
-          <p className="text-blue-200 max-w-2xl mx-auto leading-relaxed">
-            Our peer-reviewed contributions to nanotechnology,
-            materials science, and environmental engineering.
-          </p>
         </div>
       </div>
 
@@ -59,10 +54,6 @@ export function PublicationsPage() {
           <h2 className="text-4xl font-bold text-[#1E3A5F] mb-4">
             Research Publications
           </h2>
-
-          <p className="text-gray-600 max-w-3xl mx-auto">
-            Synced from the APC Research Group Zotero library.
-          </p>
         </div>
 
         <div className="relative bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">

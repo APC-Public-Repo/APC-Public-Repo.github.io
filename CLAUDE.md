@@ -84,10 +84,8 @@ Async work uses one explicit status value, never a pair of booleans:
 ## Deploy
 
 Push to `main`. `.github/workflows/deploy.yml` builds and publishes to GitHub
-Pages, serving `apcresearch.org` (see `CNAME`). `vercel.json` is left over from
-a Vercel setup and does not affect the live site.
+Pages, serving `apcresearch.org` (see `CNAME`).
 
 ## Notes
 
-- `src/app/components/ui/` is an unused shadcn/ui dump. No app code imports it.
 - `.legacy/` is the pre-React site, kept for reference only.

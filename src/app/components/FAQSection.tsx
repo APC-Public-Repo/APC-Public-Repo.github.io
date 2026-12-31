@@ -20,9 +20,6 @@ export function FAQSection() {
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1E3A5F] mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-xl text-gray-600">
-            Joining the group and thesis supervision
-          </p>
         </div>
 
         <Accordion.Root type="single" collapsible className="space-y-4">

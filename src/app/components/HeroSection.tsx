@@ -23,13 +23,13 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="max-w-3xl">
           <p className="text-[#7EC8F0] font-semibold tracking-widest text-sm uppercase mb-3">
-            Center of Excellence
+            Nano Center Indonesia
           </p>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 leading-snug">
             Applied Physics and Chemistry
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
-            (APC) at Nano Center Indonesia (NCI), a research wing of PT Nanotech Indonesia Global Tbk conducts nanotechnology research and development focusing on innovative product consultancy, nanomaterials characterization, and nano-based applications in semiconductor materials and petroleum extraction.
+            The Applied Physics and Chemistry (APC) group at Nano Center Indonesia (NCI), a research wing of PT Nanotech Indonesia Global Tbk, conducts nanotechnology research and development focusing on innovative product consultancy, nanomaterials characterization, and nano-based applications in semiconductor materials and petroleum extraction.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <button

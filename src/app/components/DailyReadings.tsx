@@ -58,10 +58,6 @@ export function DailyReadings() {
               Stay Informed
             </h2>
           </div>
-
-          <p className="text-xl text-gray-600">
-            Nanotechnology and science news the group reads daily
-          </p>
         </div>
 
         {/* Resource Cards */}
