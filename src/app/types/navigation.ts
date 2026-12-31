@@ -8,5 +8,4 @@ export type PageType =
   | "people"
   | "portfolio"
   | "research"
-  | "openings"
   | "credits";

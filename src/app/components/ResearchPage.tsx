@@ -12,7 +12,7 @@ function PersonChip({ name, lead }: { name: string; lead?: boolean }) {
   const person = findPerson(name);
 
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3">
+    <div className="flex items-center gap-3">
 
       {person?.photo ? (
         <img
@@ -21,14 +21,14 @@ function PersonChip({ name, lead }: { name: string; lead?: boolean }) {
           className="h-10 w-10 rounded-full object-cover"
         />
       ) : (
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F0F6FF] text-xs font-bold text-[#2D9CDB]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-sm font-bold text-secondary">
           {name.slice(0, 1).toUpperCase()}
         </div>
       )}
 
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-[#1E3A5F]">{name}</p>
-        <p className="text-xs text-gray-500">
+        <p className="font-semibold text-primary">{name}</p>
+        <p className="text-sm text-gray-600">
           {lead ? "Lead" : (person?.role ?? "Member")}
         </p>
       </div>
@@ -48,9 +48,9 @@ export function ResearchPage({
 
   if (!interest) {
     return (
-      <main className="max-w-3xl mx-auto px-6 py-24 text-center">
+      <main className="page-container py-16">
 
-        <h1 className="text-3xl font-bold text-[#1E3A5F]">
+        <h1>
           That research interest is not here
         </h1>
 
@@ -61,7 +61,7 @@ export function ResearchPage({
         <button
           type="button"
           onClick={() => onNavigate("portfolio")}
-          className="mt-8 rounded-lg bg-[#2D9CDB] px-7 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#1E3A5F]"
+          className="btn mt-8"
         >
           Back to Portfolio
         </button>
@@ -74,23 +74,23 @@ export function ResearchPage({
   const paragraphs = interest.body.split(/\n\s*\n/).filter(Boolean);
 
   return (
-    <main className="max-w-4xl mx-auto px-6 py-16">
+    <main className="page-container py-16">
 
       <button
         type="button"
         onClick={() => onNavigate("portfolio")}
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#2D9CDB] hover:text-[#1E3A5F]"
+        className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-primary"
       >
         <ArrowLeft size={16} />
         Portfolio
       </button>
 
-      <h1 className="mt-6 text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
+      <h1 className="mt-6">
         {interest.title}
       </h1>
 
       {interest.summary && (
-        <p className="mt-4 text-lg leading-8 text-gray-600">
+        <p className="mt-4 max-w-prose text-lg leading-relaxed text-gray-600">
           {interest.summary}
         </p>
       )}
@@ -104,7 +104,7 @@ export function ResearchPage({
       )}
 
       {paragraphs.length > 0 && (
-        <div className="mt-10 space-y-6 text-gray-700 leading-8">
+        <div className="mt-10 max-w-prose space-y-6 text-gray-700 leading-relaxed">
           {paragraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
@@ -114,11 +114,11 @@ export function ResearchPage({
       {(interest.lead || interest.members.length > 0) && (
         <section className="mt-12">
 
-          <h2 className="text-xs font-bold uppercase tracking-widest text-gray-400">
+          <h2>
             People
           </h2>
 
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {interest.lead && <PersonChip name={interest.lead} lead />}
             {interest.members.map((member) => (
               <PersonChip key={member} name={member} />
@@ -128,7 +128,7 @@ export function ResearchPage({
           <button
             type="button"
             onClick={() => onNavigate("people")}
-            className="mt-4 text-sm font-medium text-[#2D9CDB] hover:text-[#1E3A5F]"
+            className="mt-6 font-medium text-secondary hover:text-primary"
           >
             See the whole group
           </button>
@@ -139,20 +139,20 @@ export function ResearchPage({
       {interest.attachments.length > 0 && (
         <section className="mt-12">
 
-          <h2 className="text-xs font-bold uppercase tracking-widest text-gray-400">
+          <h2>
             Files
           </h2>
 
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 max-w-prose space-y-3">
             {interest.attachments.map((file) => (
               <li key={file.path}>
                 <a
                   href={assetUrl(file.path)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-[#1E3A5F] transition-shadow hover:shadow-md"
+                  className="flex items-center gap-3 rounded-lg border bg-white px-4 py-3 text-sm text-primary transition-colors hover:border-secondary"
                 >
-                  <Download size={16} className="text-[#2D9CDB]" />
+                  <Download size={16} className="text-secondary" />
                   {file.name}
                 </a>
               </li>

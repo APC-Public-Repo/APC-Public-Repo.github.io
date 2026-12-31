@@ -1,18 +1,16 @@
+import { PageHeader } from "./PageHeader";
+
 export function CreditsPage() {
   return (
-    <main className="max-w-6xl mx-auto px-6 py-16">
+    <main className="page-container py-16">
 
-      {/* Header */}
-      <div className="text-center mb-14">
-        <h2 className="text-2xl font-bold text-[#1E3A5F]">
-          Credits and Acknowledgement on the Redesign of www.apcresearch.org
-        </h2>
-
-      </div>
+      <PageHeader title="Credits">
+        Acknowledgement for the redesign of www.apcresearch.org.
+      </PageHeader>
 
       {/* Body */}
-      <div className="flex flex-col items-center">
-        <div className="mt-4 max-w-4xl text-gray-700 leading-8 space-y-6 text-justify [&_a]:text-[#2D9CDB] [&_a]:underline">
+      <div>
+        <div className="max-w-prose text-gray-700 leading-relaxed space-y-6 [&_a]:text-secondary [&_a]:underline">
           <p>
             The user interface of this website (limited to the domain of <code>apcresearch.org</code> and not including the subdomains or related pages) was redesigned and optimalised by the following: (1) Adisty Ramadhani [<a href="https://github.com/Chutoro2104">GitHub</a>] [<a href="https://www.linkedin.com/in/adisty-ramadhani-710800427">LinkedIn</a>],
             (2) R. S. Hidayana,

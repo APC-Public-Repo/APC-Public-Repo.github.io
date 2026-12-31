@@ -17,9 +17,9 @@ type NavItem =
 const navItems: NavItem[] = [
   { label: "People", page: "people" },
   { label: "PI", page: "pi" },
-  { label: "Publications", page: "publications" },
   { label: "Portfolio", page: "portfolio" },
   { label: "Blog/Substack", href: "https://apcresearch.substack.com" },
+  { label: "Contact", page: "contact" },
 ];
 
 export function Navigation({ onNavigate, currentPage }: NavigationProps) {
@@ -34,8 +34,8 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
     "page" in item && currentPage === item.page;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+    <nav className="sticky top-0 z-50 bg-white border-b">
+      <div className="page-container">
 
         <div className="flex items-center justify-between h-20">
 
@@ -62,13 +62,13 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-7">
 
             {navItems.map((item) => {
-              const className = `relative text-lg font-medium transition-colors duration-300 ${
+              const className = `relative font-medium transition-colors duration-300 ${
                 isActive(item)
-                  ? "text-[#2D9CDB]"
-                  : "text-[#1E3A5F] hover:text-[#2D9CDB]"
+                  ? "text-secondary"
+                  : "text-primary hover:text-secondary"
               }`;
 
               if ("href" in item) {
@@ -76,7 +76,7 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
                   <a key={item.label} href={item.href} className={className}>
                     {item.label}
                     {isActive(item) && (
-                      <span className="absolute left-0 -bottom-2 h-[2px] w-full rounded-full bg-[#2D9CDB]" />
+                      <span className="absolute left-0 -bottom-2 h-[2px] w-full rounded-full bg-secondary" />
                     )}
                   </a>
                 );
@@ -91,19 +91,20 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
                 >
                   {item.label}
                   {isActive(item) && (
-                    <span className="absolute left-0 -bottom-2 h-[2px] w-full rounded-full bg-[#2D9CDB]" />
+                    <span className="absolute left-0 -bottom-2 h-[2px] w-full rounded-full bg-secondary" />
                   )}
                 </button>
               );
             })}
 
-            {/* Openings */}
+            {/* Publications */}
             <button
               type="button"
-              onClick={() => handleInternalNavigation("openings")}
-              className="ml-4 px-7 py-3 rounded-lg bg-[#2D9CDB] text-white font-semibold hover:bg-[#1E3A5F] transition-colors duration-300"
+              onClick={() => handleInternalNavigation("publications")}
+              aria-current={currentPage === "publications" ? "page" : undefined}
+              className={`btn ${currentPage === "publications" ? "bg-primary" : ""}`}
             >
-              Openings
+              Publications
             </button>
 
           </div>
@@ -128,10 +129,10 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
         <div id="mobile-navigation" className="lg:hidden border-t bg-white">
 
           {navItems.map((item) => {
-            const className = `block w-full text-left px-6 py-4 transition ${
+            const className = `block w-full text-left px-4 sm:px-6 py-4 transition ${
               isActive(item)
-                ? "bg-[#F0F6FF] text-[#2D9CDB]"
-                : "text-[#1E3A5F] hover:bg-[#F0F6FF]"
+                ? "bg-muted text-secondary"
+                : "text-primary hover:bg-muted"
             }`;
 
             if ("href" in item) {
@@ -161,10 +162,12 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
 
           <button
             type="button"
-            onClick={() => handleInternalNavigation("openings")}
-            className="block w-full text-left px-6 py-4 text-[#2D9CDB] font-semibold hover:bg-[#F0F6FF]"
+            onClick={() => handleInternalNavigation("publications")}
+            className={`block w-full text-left px-4 sm:px-6 py-4 text-secondary font-semibold hover:bg-muted ${
+              currentPage === "publications" ? "bg-muted" : ""
+            }`}
           >
-            Openings
+            Publications
           </button>
 
         </div>

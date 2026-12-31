@@ -4,43 +4,65 @@ import orcidLogo from "../../imports/orcid.svg";
 import scholarLogo from "../../imports/google-scholar.svg";
 import rgLogo from "../../imports/researchgate.svg";
 import linkedinLogo from "../../imports/linkedin.svg";
+import { PageHeader } from "./PageHeader";
+
+const profiles = [
+  {
+    label: "ORCID",
+    logo: orcidLogo,
+    href: "https://orcid.org/0000-0003-4125-6099",
+  },
+  {
+    label: "Google Scholar",
+    logo: scholarLogo,
+    href: "https://scholar.google.co.jp/citations?user=WNCf7lIAAAAJ&hl=en",
+  },
+  {
+    label: "ResearchGate",
+    logo: rgLogo,
+    href: "https://www.researchgate.net/profile/Arramel-Arramel",
+  },
+  {
+    label: "LinkedIn",
+    logo: linkedinLogo,
+    href: "https://www.linkedin.com/in/arramel-arramel-b9295721/",
+  },
+];
 
 export function PIPage() {
   return (
-    <main className="max-w-6xl mx-auto px-6 py-16">
+    <main className="page-container py-16">
+      <PageHeader title="Arramel, Ph.D.">
+        Principal Investigator. Research &amp; Development Manager, PT. Nanotech
+        Indonesia Global Tbk.
+      </PageHeader>
 
-      {/* Header */}
-      <div className="text-center mb-14">
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
-          Meet the Group Leader
-        </h1>
-      </div>
+      <div className="grid gap-10 md:grid-cols-[16rem_1fr]">
+        <div>
+          <img
+            src={piImage}
+            alt="Arramel, Ph.D."
+            className="aspect-square w-64 rounded-lg object-cover"
+          />
 
-      {/* Profile */}
-      <div className="flex flex-col items-center">
+          <ul className="mt-6 space-y-3">
+            {profiles.map(({ label, logo, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-3 font-medium text-secondary hover:text-primary"
+                >
+                  <img src={logo} alt="" className="h-6 w-6 object-contain" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        {/* Portrait */}
-        <img
-          src={piImage}
-          alt="Prof. Arramel"
-          className="w-72 h-72 rounded-full object-cover shadow-lg border-4 border-white"
-        />
-
-        {/* Name */}
-        <h2 className="mt-8 text-3xl font-bold text-[#1E3A5F] text-center">
-          Arramel, Ph.D.
-        </h2>
-
-        {/* Title */}
-        <p className="mt-2 text-lg text-[#2D9CDB] font-medium text-center">
-          Research &amp; Development Manager
-          <br />
-          PT. Nanotech Indonesia Global Tbk
-        </p>
-
-        {/* Biography */}
-        <div className="mt-10 max-w-4xl text-gray-700 leading-8 space-y-6 text-justify">
-
+        <div className="max-w-prose space-y-6 leading-relaxed text-gray-700">
           <p>
             Arramel was born in Bandung, Indonesia. He spent his childhood and
             entire formal education in the capital of West Java Province. He
@@ -66,94 +88,7 @@ export function PIPage() {
             and currently leads the Applied Physics and Chemistry Research
             Group.
           </p>
-
         </div>
-
-        {/* Portfolio Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 w-full max-w-5xl">
-
-          {/* ORCID */}
-          <a
-            href="https://orcid.org/0000-0003-4125-6099"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-5 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-          >
-            <img
-              src={orcidLogo}
-              alt="ORCID"
-              className="w-14 h-14 object-contain"
-            />
-
-            <div>
-              <h3 className="text-lg font-bold text-[#1E3A5F]">
-                ORCID
-              </h3>
-            </div>
-          </a>
-
-          {/* Google Scholar */}
-          <a
-            href="https://scholar.google.co.jp/citations?user=WNCf7lIAAAAJ&hl=en"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-5 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-          >
-            <img
-              src={scholarLogo}
-              alt="Google Scholar"
-              className="w-14 h-14 object-contain"
-            />
-
-            <div>
-              <h3 className="text-lg font-bold text-[#1E3A5F]">
-                Google Scholar
-              </h3>
-            </div>
-          </a>
-
-          {/* ResearchGate */}
-          <a
-            href="https://www.researchgate.net/profile/Arramel-Arramel"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-5 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-          >
-            <img
-              src={rgLogo}
-              alt="ResearchGate"
-              className="w-14 h-14 object-contain"
-            />
-
-            <div>
-              <h3 className="text-lg font-bold text-[#1E3A5F]">
-                ResearchGate
-              </h3>
-            </div>
-          </a>
-
-          {/* LinkedIn */}
-          <a
-            href="https://www.linkedin.com/in/arramel-arramel-b9295721/"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-5 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-          >
-            <img
-              src={linkedinLogo}
-              alt="LinkedIn"
-              className="w-14 h-14 object-contain"
-            />
-
-            <div>
-              <h3 className="text-lg font-bold text-[#1E3A5F]">
-                LinkedIn
-              </h3>
-            </div>
-          </a>
-
-        </div>
-
       </div>
     </main>
   );

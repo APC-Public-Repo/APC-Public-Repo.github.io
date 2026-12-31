@@ -44,10 +44,10 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2D9CDB;
+  background: var(--color-secondary);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1E3A5F;
+  background: var(--color-primary);
 }

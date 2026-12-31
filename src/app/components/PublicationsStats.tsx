@@ -18,65 +18,33 @@ const citationData = [
   { year: 2025, citations: 1498 },
 ];
 
-const stats = {
-  totalCitations: 4824,
-  hIndex: 37,
-  i10Index: 79,
-};
+const stats = [
+  { label: "Total citations", value: 4824 },
+  { label: "h-index", value: 37 },
+  { label: "i10-index", value: 79 },
+];
 
 const scholarUrl =
   "https://scholar.google.com/citations?user=WNCf7lIAAAAJ&hl";
 
 export function PublicationStats() {
   return (
-    <section className="max-w-6xl mx-auto px-4 py-12">
+    <section>
+      <dl className="mb-10 flex flex-wrap gap-x-16 gap-y-6">
+        {stats.map(({ label, value }) => (
+          <div key={label} className="flex flex-col-reverse">
+            <dt className="text-sm text-gray-600">{label}</dt>
+            <dd className="text-3xl font-bold text-primary">
+              {value.toLocaleString("en-US")}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      {/* Statistics Cards */}
-      <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-5 items-stretch">
-
-        <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
-          <p className="text-[10px] sm:text-xs uppercase tracking-wide text-gray-500 mb-2">
-            Total Citations
-          </p>
-
-          <p className="text-2xl sm:text-3xl font-bold text-[#1E3A5F]">
-            {stats.totalCitations.toLocaleString()}
-          </p>
-        </div>
-
-        <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
-          <p className="text-[10px] sm:text-xs uppercase tracking-wide text-gray-500 mb-2">
-            H-Index
-          </p>
-
-          <p className="text-2xl sm:text-3xl font-bold text-[#1E3A5F]">
-            {stats.hIndex}
-          </p>
-        </div>
-
-        <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
-          <p className="text-[10px] sm:text-xs uppercase tracking-wide text-gray-500 mb-2">
-            i10-Index
-          </p>
-
-          <p className="text-2xl sm:text-3xl font-bold text-[#1E3A5F]">
-            {stats.i10Index}
-          </p>
-        </div>
-
-      </div>
-
-      {/* Citation Graph */}
-      <div className="bg-white rounded-lg border border-gray-200 p-5 mb-4">
-
-        <p className="text-xs uppercase tracking-wide text-gray-500 mb-4">
-          Citations Per Year
-        </p>
-
-        <div className="bg-[#F0F6FF] rounded-lg p-4">
+      <h2 className="mb-6">Citations per year</h2>
 
           <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={citationData}>
+            <LineChart data={citationData} margin={{ top: 8, right: 24 }}>
 
               <CartesianGrid
                 stroke="#d1d5db"
@@ -87,12 +55,12 @@ export function PublicationStats() {
               <XAxis
                 dataKey="year"
                 stroke="#6b7280"
-                tick={{ fontSize: 12 }}
+                tick={{ fontSize: 14 }}
               />
 
               <YAxis
                 stroke="#6b7280"
-                tick={{ fontSize: 12 }}
+                tick={{ fontSize: 14 }}
               />
 
               <Tooltip
@@ -106,28 +74,25 @@ export function PublicationStats() {
               <Line
                 type="monotone"
                 dataKey="citations"
-                stroke="#2D9CDB"
+                stroke="var(--color-secondary)"
                 strokeWidth={2}
                 dot={{
                   r: 5,
-                  fill: "#2D9CDB",
+                  fill: "var(--color-secondary)",
                 }}
               />
 
             </LineChart>
           </ResponsiveContainer>
 
-        </div>
-      </div>
-
       {/* Footer */}
-      <p className="text-sm text-gray-500 text-center sm:text-left leading-relaxed">
+      <p className="mt-4 text-sm text-gray-600">
         Sourced from{" "}
         <a
           href={scholarUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#2D9CDB] hover:underline"
+          className="text-secondary hover:underline"
         >
           Google Scholar
         </a>
@@ -136,7 +101,7 @@ export function PublicationStats() {
           href={scholarUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#2D9CDB] hover:underline"
+          className="text-secondary hover:underline"
         >
           View full profile ↗
         </a>

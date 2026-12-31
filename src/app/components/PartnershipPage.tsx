@@ -1,5 +1,6 @@
 import { useState } from "react";
-import backgroundImg from "../../imports/Background_design__3_-1.png";
+import type { PageType } from "../types/navigation";
+import { PageHeader } from "./PageHeader";
 
 const IMAGE_BASE = "https://nanocenter.id/dist/img/APC/collaborator";
 
@@ -163,7 +164,7 @@ function FallbackImage({ src, alt, fallback, className }: FallbackImageProps) {
       <div
         role="img"
         aria-label={`${alt} unavailable`}
-        className={`${className} flex items-center justify-center bg-[#F0F6FF] text-[#1E3A5F] font-bold`}
+        className={`${className} flex items-center justify-center bg-muted text-primary font-bold`}
       >
         {fallback}
       </div>
@@ -191,80 +192,58 @@ function getInitials(name: string) {
     .toUpperCase();
 }
 
-export function PartnershipPage() {
+export function PartnershipPage({
+  onNavigate,
+}: {
+  onNavigate: (page: PageType) => void;
+}) {
   return (
-    <main className="min-h-screen bg-white">
-      <section className="relative bg-[#1E3A5F] overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={backgroundImg}
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-[#1E3A5F]/60" />
-        </div>
+    <main className="page-container py-16">
+      <PageHeader title="Partnership">
+        <p>
+          We work with researchers at universities and institutes in Indonesia,
+          Singapore, China and Poland. To propose a project, write to us.
+        </p>
+        <button
+          type="button"
+          onClick={() => onNavigate("contact")}
+          className="btn mt-6 text-base"
+        >
+          Contact us
+        </button>
+      </PageHeader>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <div className="max-w-4xl">
-            <p className="text-[#7EC8F0] font-semibold tracking-widest text-sm uppercase mb-3">
-              Partnership
-            </p>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-5 leading-tight">
-              Collaboration in research.
-            </h1>
-            <p className="text-lg text-white/90 leading-relaxed">
-              The Applied Physics and Chemistry (APC) group at Nano Center Indonesia (NCI), a research wing of PT Nanotech Indonesia Global Tbk, conducts nanotechnology research and development focusing on innovative product consultancy, nanomaterials characterization, and nano-based applications in semiconductor materials and petroleum extraction.
-            </p>
-          </div>
-        </div>
-      </section>
+      <section aria-labelledby="collaborators-heading">
+        <h2 id="collaborators-heading" className="mb-8">
+          Collaborators
+        </h2>
 
-      <section aria-labelledby="collaborators-heading" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-        <div className="max-w-3xl mb-10">
-          <p className="text-[#2D9CDB] font-semibold tracking-widest text-sm uppercase mb-2">
-            Research network
-          </p>
-          <h2 id="collaborators-heading" className="text-2xl font-bold text-[#1E3A5F]">
-            Collaborators
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-10">
           {collaborators.map((collaborator) => (
             <article
               key={collaborator.name}
-              className="bg-white rounded-lg border border-gray-200 p-6 sm:p-7 hover:shadow-md transition-shadow"
+              className="flex items-start gap-5"
             >
-              <div className="flex flex-col sm:flex-row gap-5">
                 <FallbackImage
                   src={collaborator.portrait}
                   alt={`${collaborator.name}, APC research collaborator`}
                   fallback={getInitials(collaborator.name)}
-                  className="w-24 h-24 rounded-full object-cover flex-shrink-0 border border-gray-200"
+                  className="w-20 h-20 rounded-full object-cover flex-shrink-0 border"
                 />
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-bold text-[#1E3A5F] leading-snug mb-2">
-                    {collaborator.name}
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <h3>{collaborator.name}</h3>
+                  <p className="mt-1 text-gray-600">
                     {collaborator.affiliation}
                   </p>
-
-                  <div className="mt-5 flex items-center gap-3 rounded-lg bg-[#F0F6FF] border border-gray-200 p-3">
-                    <FallbackImage
-                      src={collaborator.institutionLogo}
-                      alt={`${collaborator.institution} logo`}
-                      fallback={collaborator.institutionInitials}
-                      className="w-14 h-12 rounded-lg object-contain bg-white p-1 flex-shrink-0"
-                    />
-                    <p className="text-xs sm:text-sm font-semibold text-[#1E3A5F] leading-snug">
-                      {collaborator.institution}
-                    </p>
-                  </div>
                 </div>
-              </div>
+
+                <FallbackImage
+                  src={collaborator.institutionLogo}
+                  alt={`${collaborator.institution} logo`}
+                  fallback={collaborator.institutionInitials}
+                  className="hidden h-12 w-12 flex-shrink-0 object-contain sm:block"
+                />
             </article>
           ))}
         </div>

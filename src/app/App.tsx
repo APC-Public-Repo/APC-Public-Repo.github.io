@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Navigation } from './components/Navigation';
 import { HeroSection } from './components/HeroSection';
 import { WhatsNewSection } from './components/WhatsNewSection';
-import { DailyReadings } from './components/DailyReadings';
+import { ResearchList } from './components/ResearchList';
 import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
 import { NewsPage } from './components/NewsPage';
@@ -13,7 +13,6 @@ import { PIPage } from './components/PIPage';
 import { PeoplePage } from './components/PeoplePage';
 import { PortfolioPage } from './components/PortfolioPage';
 import { ResearchPage } from './components/ResearchPage';
-import { OpeningsPage } from './components/OpeningsPage';
 import { CreditsPage } from './components/CreditsPage';
 import { researchInterests } from './content';
 import type { PageType } from './types/navigation';
@@ -37,9 +36,12 @@ const PAGES: Record<PageType, PageDef> = {
     render: (navigate) => (
       <>
         <HeroSection onNavigate={navigate} />
+        <section className="page-container pt-16">
+          <h2 className="mb-6">Research Interests</h2>
+          <ResearchList onNavigate={navigate} />
+        </section>
         <WhatsNewSection onNavigate={navigate} />
-        <DailyReadings />
-        <FAQSection />
+        <FAQSection onNavigate={navigate} />
       </>
     ),
   },
@@ -56,7 +58,7 @@ const PAGES: Record<PageType, PageDef> = {
   partnership: {
     path: '/partnership',
     title: 'Partnership',
-    render: () => <PartnershipPage />,
+    render: (navigate) => <PartnershipPage onNavigate={navigate} />,
   },
   contact: {
     path: '/contact',
@@ -86,11 +88,6 @@ const PAGES: Record<PageType, PageDef> = {
     render: (navigate, slug) => (
       <ResearchPage slug={slug} onNavigate={navigate} />
     ),
-  },
-  openings: {
-    path: '/openings',
-    title: 'Openings',
-    render: (navigate) => <OpeningsPage onNavigate={navigate} />,
   },
   credits: {
     path: '/credits',

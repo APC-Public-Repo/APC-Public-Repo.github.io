@@ -25,10 +25,18 @@ the `research` page with that slug, and `PageDef.title` may be a function of it.
 `Navigation.tsx` keeps its own `navItems`. An item has either `page` (routes
 inside the app) or `href` (links out), never both.
 
+## Design rules
+
+- `src/styles/theme.css` holds the colors (`primary`, `secondary`, `muted`), the
+  heading sizes and two utilities: `page-container` (shared page edges) and `btn`.
+  Do not write raw hex or per-page widths in components.
+- Inner pages open with `PageHeader`, left-aligned. Only Home has the banner.
+- Text is 14px or larger, `gray-600` or darker on white.
+- A bordered card means the whole card is clickable. Everything else is plain rows.
+
 ## CMS (Airtable)
 
-`/people`, `/portfolio`, `/research/<slug>` and `/openings` render from
-`src/content/*.json`, read through `src/app/content.ts`. `scripts/airtable-sync.mjs` rewrites those files from
+`/people`, `/portfolio` and `/research/<slug>` render from `src/content/*.json`, read through `src/app/content.ts`. `scripts/airtable-sync.mjs` rewrites those files from
 Airtable at build time, so the content is baked into the bundle: no API token
 reaches the browser and no request happens when a visitor loads the page. The
 committed JSON is the fallback, and it currently holds dummy rows.

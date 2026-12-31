@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Calendar, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { PageType } from "../types/navigation";
 
 interface WhatsNewSectionProps {
@@ -25,9 +25,6 @@ const FEED_URL =
 
 const BLOG_URL = "https://apcresearch.substack.com";
 
-const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800";
-
 // Feed titles arrive HTML-escaped, so "&amp;" has to become "&" before render.
 const decodeEntities = (text: string) =>
   new DOMParser().parseFromString(text, "text/html").documentElement
@@ -51,12 +48,16 @@ function toPost(item: any, index: number): Post {
     title: decodeEntities(item.title ?? ""),
     date: Number.isNaN(published.getTime())
       ? ""
-      : published.toLocaleDateString(),
+      : published.toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }),
     description:
       decodeEntities(html.replace(/<[^>]+>/g, ""))
         .replace(/\s+/g, " ")
         .substring(0, 170) + "...",
-    image: imageMatch?.[1] || item.thumbnail || FALLBACK_IMAGE,
+    image: imageMatch?.[1] || item.thumbnail || "",
     link,
   };
 }
@@ -103,29 +104,20 @@ export function WhatsNewSection({
   }, []);
 
   return (
-    <section id="research" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section>
+      <div className="page-container pt-16">
 
-        <div className="text-center mb-16">
-          <h2 className="text-2xl font-bold text-[#1E3A5F] mb-4">
-            What's New
-          </h2>
-
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Latest posts from APC Research
-          </p>
-        </div>
+        <h2 className="mb-6">What's New</h2>
 
         {feed.status === "loading" && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {[0, 1, 2].map((slot) => (
               <div
                 key={slot}
-                className="bg-white border border-gray-200 rounded-lg overflow-hidden"
+                className="bg-white border rounded-lg overflow-hidden"
               >
                 <div className="h-48 bg-gray-100 animate-pulse" />
                 <div className="p-6 space-y-3">
-                  <div className="h-5 w-24 bg-gray-100 rounded-full animate-pulse" />
                   <div className="h-6 bg-gray-100 rounded animate-pulse" />
                   <div className="h-4 w-1/3 bg-gray-100 rounded animate-pulse" />
                   <div className="h-16 bg-gray-100 rounded animate-pulse" />
@@ -136,12 +128,12 @@ export function WhatsNewSection({
         )}
 
         {feed.status === "error" && (
-          <div className="mb-12 max-w-xl mx-auto text-center bg-[#F0F6FF] border border-[#2D9CDB]/20 rounded-lg p-8">
-            <p className="text-[#1E3A5F] font-semibold mb-2">
+          <div className="mb-8 max-w-prose">
+            <p className="text-primary font-semibold mb-2">
               The post feed is not reachable right now.
             </p>
 
-            <p className="text-gray-600 text-sm mb-5">
+            <p className="text-gray-600 mb-5">
               Our writing lives on Substack and stays available there.
             </p>
 
@@ -149,7 +141,7 @@ export function WhatsNewSection({
               href={BLOG_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#2D9CDB] text-white rounded-lg text-sm font-semibold hover:bg-[#1E3A5F] transition-colors"
+              className="btn"
             >
               Read on Substack
               <ArrowRight size={16} />
@@ -158,7 +150,7 @@ export function WhatsNewSection({
         )}
 
         {feed.status === "ready" && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
 
             {feed.posts.map((post) => (
 
@@ -167,42 +159,28 @@ export function WhatsNewSection({
                 href={post.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+                className="group flex flex-col bg-white border rounded-lg overflow-hidden transition-colors hover:border-secondary"
               >
 
-                <div className="h-48 overflow-hidden">
-
+                {post.image && (
                   <img
                     src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover"
+                    alt=""
+                    className="h-48 w-full object-cover"
                   />
-
-                </div>
+                )}
 
                 <div className="flex flex-1 flex-col p-6">
 
-                  <div className="inline-block mb-3 px-3 py-1 bg-[#F0F6FF] text-[#2D9CDB] rounded-full text-xs font-medium">
-                    Substack
-                  </div>
-
-                  <h3 className="text-lg font-bold text-[#1E3A5F] mb-3 group-hover:text-[#2D9CDB] transition-colors">
+                  <h3 className="mb-2 group-hover:text-secondary">
                     {post.title}
                   </h3>
 
-                  <div className="flex items-center gap-2 text-sm text-gray-500 mb-4">
-                    <Calendar size={14} />
-                    {post.date}
-                  </div>
+                  <p className="mb-4 text-sm text-gray-600">{post.date}</p>
 
-                  <p className="text-gray-600 text-sm line-clamp-4 mb-6">
+                  <p className="text-gray-600 line-clamp-4">
                     {post.description}
                   </p>
-
-                  <span className="mt-auto inline-flex items-center gap-2 text-[#2D9CDB] group-hover:text-[#1E3A5F] font-medium">
-                    Read Article
-                    <ArrowRight size={16} />
-                  </span>
 
                 </div>
 
@@ -213,17 +191,10 @@ export function WhatsNewSection({
           </div>
         )}
 
-        <div className="text-center">
-
-          <button
-            onClick={() => onNavigate("news")}
-            className="px-6 py-3 bg-[#2D9CDB] text-white rounded-lg hover:bg-[#1E3A5F] transition-colors duration-300 inline-flex items-center gap-2 font-semibold"
-          >
-            View All News
-            <ArrowRight size={18} />
-          </button>
-
-        </div>
+        <button type="button" onClick={() => onNavigate("news")} className="btn">
+          View all news
+          <ArrowRight size={18} />
+        </button>
 
       </div>
     </section>
