@@ -22,6 +22,10 @@ else needs editing. `pnpm typecheck` fails if the two disagree.
 A page also answers to `<path>/<slug>`: `/research/perovskite-thin-films` opens
 the `research` page with that slug, and `PageDef.title` may be a function of it.
 
+`pnpm build` also runs `scripts/static-routes.mjs`, which writes one HTML file per
+URL so GitHub Pages answers with status 200. It reads the paths from `PAGES`, so
+a new page needs no extra step.
+
 `Navigation.tsx` keeps its own `navItems`. An item has either `page` (routes
 inside the app) or `href` (links out), never both.
 
