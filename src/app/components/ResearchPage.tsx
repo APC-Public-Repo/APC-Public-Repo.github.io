@@ -99,7 +99,7 @@ export function ResearchPage({
         <img
           src={assetUrl(interest.headline)}
           alt={interest.title}
-          className="mt-10 w-full rounded-2xl object-cover shadow-md"
+          className="mt-10 w-full rounded-2xl object-cover"
         />
       )}
 

@@ -110,8 +110,6 @@ export function PortfolioPage({
           Portfolio
         </h1>
 
-        <div className="w-24 h-1 bg-[#2D9CDB] rounded-full mx-auto mt-4"></div>
-
         <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
           What the group works on, and what it has filed.
         </p>

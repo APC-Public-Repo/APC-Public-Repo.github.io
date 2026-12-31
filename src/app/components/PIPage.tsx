@@ -14,8 +14,6 @@ export function PIPage() {
         <h1 className="text-5xl font-extrabold text-[#1E3A5F]">
           Meet the Group Leader
         </h1>
-
-        <div className="w-24 h-1 bg-[#2D9CDB] rounded-full mx-auto mt-4"></div>
       </div>
 
       {/* Profile */}
@@ -67,11 +65,6 @@ export function PIPage() {
             Manager at PT. Nanotech Indonesia Global Tbk, where he established
             and currently leads the Applied Physics and Chemistry Research
             Group.
-          </p>
-
-          <p className="text-center font-semibold text-[#1E3A5F]">
-            Explore his research portfolio through the professional profiles
-            below.
           </p>
 
         </div>

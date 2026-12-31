@@ -7,26 +7,22 @@ import type { Person, PersonGroup } from "../types/content";
 import type { PageType } from "../types/navigation";
 
 // Section order on the page. A group with no rows is skipped.
-const GROUPS: { group: PersonGroup; heading: string; blurb: string }[] = [
+const GROUPS: { group: PersonGroup; heading: string }[] = [
   {
     group: "PI",
     heading: "Principal Investigator",
-    blurb: "Who leads the group.",
   },
   {
     group: "Team",
     heading: "Team",
-    blurb: "Researchers, engineers and staff.",
   },
   {
     group: "Intern",
     heading: "Interns",
-    blurb: "Students working with us this term.",
   },
   {
     group: "Alumni",
     heading: "Alumni",
-    blurb: "Where former members went next.",
   },
 ];
 
@@ -53,7 +49,7 @@ function PersonCard({ person }: { person: Person }) {
         <img
           src={assetUrl(person.photo)}
           alt={person.name}
-          className="w-28 h-28 rounded-full object-cover shadow-md"
+          className="w-28 h-28 rounded-full object-cover"
         />
       ) : (
         <div className="w-28 h-28 rounded-full bg-[#F0F6FF] text-[#2D9CDB] text-2xl font-bold flex items-center justify-center">
@@ -131,16 +127,9 @@ export function PeoplePage({
         <h1 className="text-4xl sm:text-5xl font-extrabold text-[#1E3A5F]">
           People
         </h1>
-
-        <div className="w-24 h-1 bg-[#2D9CDB] rounded-full mx-auto mt-4"></div>
-
-        <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
-          The Applied Physics and Chemistry Research Group at Nano Center
-          Indonesia.
-        </p>
       </div>
 
-      {GROUPS.map(({ group, heading, blurb }) => {
+      {GROUPS.map(({ group, heading }) => {
         const members = people.filter((person) => person.group === group);
 
         if (members.length === 0) return null;
@@ -152,7 +141,6 @@ export function PeoplePage({
               <h2 className="text-2xl font-bold text-[#1E3A5F]">
                 {heading}
               </h2>
-              <p className="mt-1 text-sm text-gray-500">{blurb}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">

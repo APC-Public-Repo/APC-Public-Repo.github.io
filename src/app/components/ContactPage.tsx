@@ -65,7 +65,7 @@ export function ContactPage() {
         <div className="grid lg:grid-cols-5 gap-10">
           {/* Contact Info */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7">
+            <div className="bg-white rounded-2xl border border-gray-100 p-7">
               <h3 className="text-[#1E3A5F] font-bold mb-5">Contact Information</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
@@ -102,7 +102,7 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7">
+            <div className="bg-white rounded-2xl border border-gray-100 p-7">
               <h3 className="text-[#1E3A5F] font-bold mb-4">Office Hours</h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
@@ -120,7 +120,7 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7">
+            <div className="bg-white rounded-2xl border border-gray-100 p-7">
               <h3 className="text-[#1E3A5F] font-bold mb-4">Follow Us</h3>
               <div className="flex gap-3">
                 {[
@@ -144,7 +144,7 @@ export function ContactPage() {
 
           {/* Contact Form */}
           <div className="lg:col-span-3">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+            <div className="bg-white rounded-2xl border border-gray-100 p-8">
               {status === 'handedOff' ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
                   <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mb-4">
@@ -260,7 +260,7 @@ export function ContactPage() {
         </div>
 
         {/* Map */}
-        <div className="mt-10 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="mt-10 bg-white rounded-2xl border border-gray-100 overflow-hidden">
           <div className="bg-[#F0F6FF] h-56 flex items-center justify-center">
             <div className="text-center">
               <MapPin size={36} className="text-[#2D9CDB] mx-auto mb-2" />

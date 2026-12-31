@@ -34,7 +34,7 @@ export function PublicationStats() {
       {/* Statistics Cards */}
       <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-5 items-stretch">
 
-        <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
           <p className="text-[10px] sm:text-xs uppercase tracking-wide text-gray-500 mb-2">
             Total Citations
           </p>
@@ -44,7 +44,7 @@ export function PublicationStats() {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
           <p className="text-[10px] sm:text-xs uppercase tracking-wide text-gray-500 mb-2">
             H-Index
           </p>
@@ -54,7 +54,7 @@ export function PublicationStats() {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 flex flex-col items-center justify-center text-center">
           <p className="text-[10px] sm:text-xs uppercase tracking-wide text-gray-500 mb-2">
             i10-Index
           </p>
@@ -67,13 +67,13 @@ export function PublicationStats() {
       </div>
 
       {/* Citation Graph */}
-      <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-5 mb-4">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 mb-4">
 
         <p className="text-xs uppercase tracking-wide text-gray-500 mb-4">
           Citations Per Year
         </p>
 
-        <div className="bg-gray-50 rounded-xl shadow-inner p-4">
+        <div className="bg-gray-50 rounded-xl p-4">
 
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={citationData}>

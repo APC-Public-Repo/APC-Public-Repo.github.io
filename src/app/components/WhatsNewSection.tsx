@@ -37,16 +37,27 @@ function toPost(item: any, index: number): Post {
   const html = item.content || item.description || "";
   const imageMatch = html.match(/<img[^>]+src=["']([^"']+)["']/i);
 
+  // Only http(s) links go into the href, so a malformed feed cannot inject
+  // javascript: URLs into the page.
+  const link =
+    typeof item.link === "string" && /^https?:\/\//i.test(item.link)
+      ? item.link
+      : BLOG_URL;
+
+  const published = new Date(item.pubDate);
+
   return {
     id: index,
     title: decodeEntities(item.title ?? ""),
-    date: new Date(item.pubDate).toLocaleDateString(),
+    date: Number.isNaN(published.getTime())
+      ? ""
+      : published.toLocaleDateString(),
     description:
       decodeEntities(html.replace(/<[^>]+>/g, ""))
         .replace(/\s+/g, " ")
         .substring(0, 170) + "...",
     image: imageMatch?.[1] || item.thumbnail || FALLBACK_IMAGE,
-    link: item.link,
+    link,
   };
 }
 
@@ -110,7 +121,7 @@ export function WhatsNewSection({
             {[0, 1, 2].map((slot) => (
               <div
                 key={slot}
-                className="bg-white border-t-4 border-[#de1f1f] rounded-lg shadow-md overflow-hidden"
+                className="bg-white border-t-4 border-[#de1f1f] rounded-lg overflow-hidden"
               >
                 <div className="h-48 bg-gray-100 animate-pulse" />
                 <div className="p-6 space-y-3">
@@ -151,10 +162,12 @@ export function WhatsNewSection({
 
             {feed.posts.map((post) => (
 
-              <div
+              <a
                 key={post.id}
-                onClick={() => window.open(post.link, "_blank")}
-                className="group bg-white border-t-4 border-[#de1f1f] rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden hover:-translate-y-2 cursor-pointer"
+                href={post.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block bg-white border-t-4 border-[#de1f1f] rounded-lg hover:shadow-2xl transition-all duration-300 overflow-hidden hover:-translate-y-2 cursor-pointer"
               >
 
                 <div className="relative h-48 overflow-hidden">
@@ -203,20 +216,14 @@ export function WhatsNewSection({
                     {post.description}
                   </p>
 
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.open(post.link, "_blank");
-                    }}
-                    className="inline-flex items-center gap-2 text-[#2D9CDB] hover:text-[#1E3A5F] font-medium"
-                  >
+                  <span className="inline-flex items-center gap-2 text-[#2D9CDB] group-hover:text-[#1E3A5F] font-medium">
                     Read Article
                     <ArrowRight size={16} />
-                  </button>
+                  </span>
 
                 </div>
 
-              </div>
+              </a>
 
             ))}
 

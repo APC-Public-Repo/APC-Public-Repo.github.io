@@ -8,8 +8,6 @@ export function CreditsPage() {
           Credits and Acknowledgement on the Redesign of www.apcresearch.org
         </h2>
 
-        <div className="w-24 h-1 bg-[#2D9CDB] rounded-full mx-auto mt-4"></div>
-
       </div>
 
       {/* Body */}

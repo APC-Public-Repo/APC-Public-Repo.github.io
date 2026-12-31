@@ -214,7 +214,7 @@ export function PartnershipPage() {
               Collaboration in research.
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-white/90 leading-relaxed">
-              (APC) at Nano Center Indonesia (NCI), a research wing of PT Nanotech Indonesia Global Tbk conducts nanotechnology research and development focusing on innovative product consultancy, nanomaterials characterization, and nano-based applications in semiconductor materials and petroleum extraction.
+              The Applied Physics and Chemistry (APC) group at Nano Center Indonesia (NCI), a research wing of PT Nanotech Indonesia Global Tbk, conducts nanotechnology research and development focusing on innovative product consultancy, nanomaterials characterization, and nano-based applications in semiconductor materials and petroleum extraction.
             </p>
           </div>
         </div>
@@ -228,21 +228,20 @@ export function PartnershipPage() {
           <h2 id="collaborators-heading" className="text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
             Collaborators
           </h2>
-          <div className="w-20 h-1 bg-[#2D9CDB] rounded-full mt-4" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {collaborators.map((collaborator) => (
             <article
               key={collaborator.name}
-              className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-7 hover:shadow-md transition-shadow"
+              className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-7 hover:shadow-md transition-shadow"
             >
               <div className="flex flex-col sm:flex-row gap-5">
                 <FallbackImage
                   src={collaborator.portrait}
                   alt={`${collaborator.name}, APC research collaborator`}
                   fallback={getInitials(collaborator.name)}
-                  className="w-24 h-24 rounded-2xl object-cover flex-shrink-0 shadow-sm border border-gray-100"
+                  className="w-24 h-24 rounded-2xl object-cover flex-shrink-0 border border-gray-100"
                 />
 
                 <div className="min-w-0 flex-1">
