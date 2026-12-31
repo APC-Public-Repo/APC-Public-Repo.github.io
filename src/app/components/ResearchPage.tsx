@@ -12,7 +12,7 @@ function PersonChip({ name, lead }: { name: string; lead?: boolean }) {
   const person = findPerson(name);
 
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3">
+    <div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3">
 
       {person?.photo ? (
         <img
@@ -61,7 +61,7 @@ export function ResearchPage({
         <button
           type="button"
           onClick={() => onNavigate("portfolio")}
-          className="mt-8 rounded-xl bg-[#2D9CDB] px-7 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#1E3A5F]"
+          className="mt-8 rounded-lg bg-[#2D9CDB] px-7 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#1E3A5F]"
         >
           Back to Portfolio
         </button>
@@ -85,7 +85,7 @@ export function ResearchPage({
         Portfolio
       </button>
 
-      <h1 className="mt-6 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F]">
+      <h1 className="mt-6 text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
         {interest.title}
       </h1>
 
@@ -99,7 +99,7 @@ export function ResearchPage({
         <img
           src={assetUrl(interest.headline)}
           alt={interest.title}
-          className="mt-10 w-full rounded-2xl object-cover"
+          className="mt-10 w-full rounded-lg object-cover"
         />
       )}
 
@@ -150,7 +150,7 @@ export function ResearchPage({
                   href={assetUrl(file.path)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-[#1E3A5F] transition-shadow hover:shadow-md"
+                  className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-[#1E3A5F] transition-shadow hover:shadow-md"
                 >
                   <Download size={16} className="text-[#2D9CDB]" />
                   {file.name}

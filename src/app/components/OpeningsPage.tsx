@@ -24,7 +24,7 @@ export function OpeningsPage({
     <main className="max-w-5xl mx-auto px-6 py-16">
 
       <div className="text-center mb-14">
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-[#1E3A5F]">
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
           Openings
         </h1>
 
@@ -34,7 +34,7 @@ export function OpeningsPage({
       </div>
 
       {openings.length === 0 ? (
-        <div className="rounded-2xl border border-[#2D9CDB]/20 bg-[#F0F6FF] p-10 text-center">
+        <div className="rounded-lg border border-[#2D9CDB]/20 bg-[#F0F6FF] p-10 text-center">
 
           <p className="font-semibold text-[#1E3A5F]">
             No openings are posted at the moment.
@@ -48,7 +48,7 @@ export function OpeningsPage({
           <button
             type="button"
             onClick={() => onNavigate("contact")}
-            className="mt-6 rounded-xl bg-[#2D9CDB] px-7 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#1E3A5F]"
+            className="mt-6 rounded-lg bg-[#2D9CDB] px-7 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#1E3A5F]"
           >
             Get in touch
           </button>
@@ -60,13 +60,13 @@ export function OpeningsPage({
           {openings.map((opening) => (
             <article
               key={opening.id}
-              className="rounded-2xl border border-gray-200 bg-white p-7 transition-shadow duration-300 hover:shadow-xl"
+              className="rounded-lg border border-gray-200 bg-white p-7 transition-shadow duration-300 hover:shadow-xl"
             >
 
               <div className="flex flex-wrap items-start justify-between gap-4">
 
                 <div>
-                  <h2 className="text-xl font-bold text-[#1E3A5F]">
+                  <h2 className="text-lg font-bold text-[#1E3A5F]">
                     {opening.title}
                   </h2>
 
@@ -100,7 +100,7 @@ export function OpeningsPage({
                     href={opening.applyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-xl bg-[#2D9CDB] px-6 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#1E3A5F]"
+                    className="rounded-lg bg-[#2D9CDB] px-6 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#1E3A5F]"
                   >
                     Apply
                   </a>

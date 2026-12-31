@@ -65,7 +65,7 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
           <div className="hidden lg:flex items-center gap-10">
 
             {navItems.map((item) => {
-              const className = `relative text-[18px] font-medium transition-colors duration-300 ${
+              const className = `relative text-lg font-medium transition-colors duration-300 ${
                 isActive(item)
                   ? "text-[#2D9CDB]"
                   : "text-[#1E3A5F] hover:text-[#2D9CDB]"
@@ -101,7 +101,7 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
             <button
               type="button"
               onClick={() => handleInternalNavigation("openings")}
-              className="ml-4 px-7 py-3 rounded-xl bg-[#2D9CDB] text-white font-semibold hover:bg-[#1E3A5F] transition duration-300"
+              className="ml-4 px-7 py-3 rounded-lg bg-[#2D9CDB] text-white font-semibold hover:bg-[#1E3A5F] transition-colors duration-300"
             >
               Openings
             </button>
@@ -114,7 +114,7 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
-            className="lg:hidden p-2 rounded-md"
+            className="lg:hidden p-2 rounded-lg"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -130,8 +130,8 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
           {navItems.map((item) => {
             const className = `block w-full text-left px-6 py-4 transition ${
               isActive(item)
-                ? "bg-[#F4FAFF] text-[#2D9CDB]"
-                : "text-[#1E3A5F] hover:bg-[#F4FAFF]"
+                ? "bg-[#F0F6FF] text-[#2D9CDB]"
+                : "text-[#1E3A5F] hover:bg-[#F0F6FF]"
             }`;
 
             if ("href" in item) {
@@ -162,7 +162,7 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
           <button
             type="button"
             onClick={() => handleInternalNavigation("openings")}
-            className="block w-full text-left px-6 py-4 text-[#2D9CDB] font-semibold hover:bg-[#F4FAFF]"
+            className="block w-full text-left px-6 py-4 text-[#2D9CDB] font-semibold hover:bg-[#F0F6FF]"
           >
             Openings
           </button>

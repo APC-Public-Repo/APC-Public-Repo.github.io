@@ -54,7 +54,7 @@ export function DailyReadings() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-4">
             <Newspaper className="text-[#2D9CDB]" size={32} />
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1E3A5F]">
+            <h2 className="text-2xl font-bold text-[#1E3A5F]">
               Stay Informed
             </h2>
           </div>
@@ -68,11 +68,11 @@ export function DailyReadings() {
               href={resource.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between p-5 bg-white rounded-xl border border-[#2D9CDB]/10 shadow-sm hover:shadow-xl hover:border-[#2D9CDB] transition-all duration-300"
+              className="group flex items-center justify-between p-5 bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-xl hover:border-[#2D9CDB] transition-all duration-300"
             >
               <div className="flex items-center gap-4">
                 {/* Logo */}
-                <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-white border border-gray-100 group-hover:scale-105 transition-transform">
+                <div className="w-14 h-14 flex items-center justify-center rounded-lg bg-white border border-gray-200 group-hover:scale-105 transition-transform">
                   <img
                     src={resource.logo}
                     alt={resource.name}

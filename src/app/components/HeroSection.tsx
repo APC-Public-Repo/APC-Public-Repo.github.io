@@ -25,17 +25,17 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           <p className="text-[#7EC8F0] font-semibold tracking-widest text-sm uppercase mb-3">
             Nano Center Indonesia
           </p>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 leading-snug">
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-snug">
             Applied Physics and Chemistry
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
+          <p className="text-lg text-white/90 mb-8 leading-relaxed">
             The Applied Physics and Chemistry (APC) group at Nano Center Indonesia (NCI), a research wing of PT Nanotech Indonesia Global Tbk, conducts nanotechnology research and development focusing on innovative product consultancy, nanomaterials characterization, and nano-based applications in semiconductor materials and petroleum extraction.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <button
               type="button"
               onClick={() => onNavigate('partnership')}
-              className="group px-6 py-3 bg-[#2D9CDB] text-white rounded-lg hover:bg-white hover:text-[#1E3A5F] transition-all duration-300 shadow-xl hover:shadow-2xl flex items-center justify-center gap-2 text-sm sm:text-base"
+              className="group px-6 py-3 bg-[#2D9CDB] text-white rounded-lg hover:bg-white hover:text-[#1E3A5F] transition-colors duration-300 flex items-center justify-center gap-2 text-sm sm:text-base font-semibold"
             >
               Partnership
               <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
@@ -44,7 +44,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               href="https://www.researchgate.net/lab/Applied-Physics-and-Chemistry-NCI-Arramel-Arramel"
               target="_blank"
               rel="noopener noreferrer"
-              className="group px-6 py-3 bg-transparent border-2 border-white text-white rounded-lg hover:bg-white hover:text-[#1E3A5F] transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base"
+              className="group px-6 py-3 bg-transparent border-2 border-white text-white rounded-lg hover:bg-white hover:text-[#1E3A5F] transition-colors duration-300 flex items-center justify-center gap-2 text-sm sm:text-base font-semibold"
             >
               View on ResearchGate
               <ExternalLink className="group-hover:scale-110 transition-transform" size={18} />

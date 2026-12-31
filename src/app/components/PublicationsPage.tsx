@@ -23,23 +23,23 @@ export function PublicationsPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Banner */}
-      <div
-        className="relative py-20 px-4 overflow-hidden"
-        style={{
-          backgroundImage: `url(${bannerImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      >
-        <div className="absolute inset-0 bg-[#1E3A5F]/60" />
+      <div className="relative bg-[#1E3A5F] overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={bannerImg}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-[#1E3A5F]/60" />
+        </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <p className="text-[#2D9CDB] font-semibold tracking-widest text-sm uppercase mb-3">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
+          <p className="text-[#7EC8F0] font-semibold tracking-widest text-sm uppercase mb-3">
             APC Research Group
           </p>
 
-          <h1 className="text-white mb-4">
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Publications
           </h1>
         </div>
@@ -51,12 +51,12 @@ export function PublicationsPage() {
       <div className="max-w-6xl mx-auto px-4 py-16">
 
         <div className="text-center mb-10">
-          <h2 className="text-4xl font-bold text-[#1E3A5F] mb-4">
+          <h2 className="text-2xl font-bold text-[#1E3A5F] mb-4">
             Research Publications
           </h2>
         </div>
 
-        <div className="relative bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div className="relative bg-white rounded-lg border border-gray-200 overflow-hidden">
 
           {status === 'loading' && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-white z-10">
@@ -85,7 +85,7 @@ export function PublicationsPage() {
                     setAttempt((n) => n + 1);
                     setStatus('loading');
                   }}
-                  className="px-6 py-2.5 bg-[#2D9CDB] text-white rounded-full text-sm font-semibold hover:bg-[#1E3A5F] transition-colors"
+                  className="px-6 py-3 bg-[#2D9CDB] text-white rounded-lg text-sm font-semibold hover:bg-[#1E3A5F] transition-colors"
                 >
                   Try again
                 </button>
@@ -94,7 +94,7 @@ export function PublicationsPage() {
                   href={BIBBASE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-2.5 border border-[#2D9CDB] text-[#2D9CDB] rounded-full text-sm font-semibold hover:bg-[#F0F6FF] transition-colors"
+                  className="px-6 py-3 border border-[#2D9CDB] text-[#2D9CDB] rounded-lg text-sm font-semibold hover:bg-[#F0F6FF] transition-colors"
                 >
                   Open on BibBase
                 </a>

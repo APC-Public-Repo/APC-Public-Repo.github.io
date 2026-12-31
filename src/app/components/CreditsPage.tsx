@@ -4,7 +4,7 @@ export function CreditsPage() {
 
       {/* Header */}
       <div className="text-center mb-14">
-        <h2 className="text-2xl font-extrabold text-[#1E3A5F]">
+        <h2 className="text-2xl font-bold text-[#1E3A5F]">
           Credits and Acknowledgement on the Redesign of www.apcresearch.org
         </h2>
 

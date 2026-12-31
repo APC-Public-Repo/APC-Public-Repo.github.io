@@ -11,7 +11,7 @@ export function PIPage() {
 
       {/* Header */}
       <div className="text-center mb-14">
-        <h1 className="text-5xl font-extrabold text-[#1E3A5F]">
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
           Meet the Group Leader
         </h1>
       </div>
@@ -23,11 +23,11 @@ export function PIPage() {
         <img
           src={piImage}
           alt="Prof. Arramel"
-          className="w-72 h-72 rounded-full object-cover shadow-2xl border-4 border-white"
+          className="w-72 h-72 rounded-full object-cover shadow-lg border-4 border-white"
         />
 
         {/* Name */}
-        <h2 className="mt-8 text-4xl font-bold text-[#1E3A5F] text-center">
+        <h2 className="mt-8 text-3xl font-bold text-[#1E3A5F] text-center">
           Arramel, Ph.D.
         </h2>
 
@@ -77,7 +77,7 @@ export function PIPage() {
             href="https://orcid.org/0000-0003-4125-6099"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-5 rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="flex items-center gap-5 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
           >
             <img
               src={orcidLogo}
@@ -86,7 +86,7 @@ export function PIPage() {
             />
 
             <div>
-              <h3 className="text-xl font-bold text-[#1E3A5F]">
+              <h3 className="text-lg font-bold text-[#1E3A5F]">
                 ORCID
               </h3>
             </div>
@@ -97,7 +97,7 @@ export function PIPage() {
             href="https://scholar.google.co.jp/citations?user=WNCf7lIAAAAJ&hl=en"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-5 rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="flex items-center gap-5 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
           >
             <img
               src={scholarLogo}
@@ -106,7 +106,7 @@ export function PIPage() {
             />
 
             <div>
-              <h3 className="text-xl font-bold text-[#1E3A5F]">
+              <h3 className="text-lg font-bold text-[#1E3A5F]">
                 Google Scholar
               </h3>
             </div>
@@ -117,7 +117,7 @@ export function PIPage() {
             href="https://www.researchgate.net/profile/Arramel-Arramel"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-5 rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="flex items-center gap-5 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
           >
             <img
               src={rgLogo}
@@ -126,7 +126,7 @@ export function PIPage() {
             />
 
             <div>
-              <h3 className="text-xl font-bold text-[#1E3A5F]">
+              <h3 className="text-lg font-bold text-[#1E3A5F]">
                 ResearchGate
               </h3>
             </div>
@@ -137,7 +137,7 @@ export function PIPage() {
             href="https://www.linkedin.com/in/arramel-arramel-b9295721/"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-5 rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="flex items-center gap-5 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
           >
             <img
               src={linkedinLogo}
@@ -146,7 +146,7 @@ export function PIPage() {
             />
 
             <div>
-              <h3 className="text-xl font-bold text-[#1E3A5F]">
+              <h3 className="text-lg font-bold text-[#1E3A5F]">
                 LinkedIn
               </h3>
             </div>

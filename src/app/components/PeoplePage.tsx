@@ -43,7 +43,7 @@ function PersonCard({ person }: { person: Person }) {
   ].filter((link) => link.href);
 
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-gray-200 bg-white p-7 text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+    <div className="flex flex-col items-center rounded-lg border border-gray-200 bg-white p-7 text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
 
       {person.photo ? (
         <img
@@ -124,7 +124,7 @@ export function PeoplePage({
     <main className="max-w-7xl mx-auto px-6 py-16">
 
       <div className="text-center mb-14">
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-[#1E3A5F]">
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
           People
         </h1>
       </div>
@@ -153,7 +153,7 @@ export function PeoplePage({
               <button
                 type="button"
                 onClick={() => onNavigate("pi")}
-                className="mt-7 px-7 py-3 rounded-xl bg-[#2D9CDB] text-white font-semibold hover:bg-[#1E3A5F] transition-colors duration-300"
+                className="mt-7 px-7 py-3 rounded-lg bg-[#2D9CDB] text-white font-semibold hover:bg-[#1E3A5F] transition-colors duration-300"
               >
                 Read the full profile
               </button>

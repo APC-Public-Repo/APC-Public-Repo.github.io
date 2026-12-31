@@ -33,7 +33,7 @@ function PatentEntry({ patent }: { patent: Patent }) {
   const number = patent.patentNumber || patent.applicationNumber;
 
   return (
-    <details className="group rounded-2xl border border-gray-200 bg-white px-7 py-6 open:shadow-lg">
+    <details className="group rounded-lg border border-gray-200 bg-white px-7 py-6 open:shadow-lg">
 
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4">
 
@@ -65,7 +65,7 @@ function PatentEntry({ patent }: { patent: Patent }) {
 
       </summary>
 
-      <dl className="mt-6 grid grid-cols-1 gap-5 border-t border-gray-100 pt-6 sm:grid-cols-2">
+      <dl className="mt-6 grid grid-cols-1 gap-5 border-t border-gray-200 pt-6 sm:grid-cols-2">
         <PatentField label="Nomor Permohonan" value={patent.applicationNumber} />
         <PatentField label="Nomor Paten" value={patent.patentNumber} />
         <PatentField
@@ -83,7 +83,7 @@ function PatentEntry({ patent }: { patent: Patent }) {
       </dl>
 
       {patent.abstract && (
-        <div className="mt-6 border-t border-gray-100 pt-6">
+        <div className="mt-6 border-t border-gray-200 pt-6">
           <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400">
             Abstrak
           </h4>
@@ -106,7 +106,7 @@ export function PortfolioPage({
     <main className="max-w-6xl mx-auto px-6 py-16">
 
       <div className="text-center mb-14">
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-[#1E3A5F]">
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
           Portfolio
         </h1>
 
@@ -138,7 +138,7 @@ export function PortfolioPage({
                 key={interest.id}
                 type="button"
                 onClick={() => onNavigate("research", interest.slug)}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
 
                 {interest.headline ? (

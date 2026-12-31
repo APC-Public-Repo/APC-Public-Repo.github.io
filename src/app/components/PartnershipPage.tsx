@@ -163,7 +163,7 @@ function FallbackImage({ src, alt, fallback, className }: FallbackImageProps) {
       <div
         role="img"
         aria-label={`${alt} unavailable`}
-        className={`${className} flex items-center justify-center bg-[#EAF5FC] text-[#1E3A5F] font-bold`}
+        className={`${className} flex items-center justify-center bg-[#F0F6FF] text-[#1E3A5F] font-bold`}
       >
         {fallback}
       </div>
@@ -193,7 +193,7 @@ function getInitials(name: string) {
 
 export function PartnershipPage() {
   return (
-    <main className="min-h-screen bg-[#F8FAFE]">
+    <main className="min-h-screen bg-white">
       <section className="relative bg-[#1E3A5F] overflow-hidden">
         <div className="absolute inset-0">
           <img
@@ -202,7 +202,7 @@ export function PartnershipPage() {
             aria-hidden="true"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-[#1E3A5F]/70" />
+          <div className="absolute inset-0 bg-[#1E3A5F]/60" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
@@ -210,10 +210,10 @@ export function PartnershipPage() {
             <p className="text-[#7EC8F0] font-semibold tracking-widest text-sm uppercase mb-3">
               Partnership
             </p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
+            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-5 leading-tight">
               Collaboration in research.
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-white/90 leading-relaxed">
+            <p className="text-lg text-white/90 leading-relaxed">
               The Applied Physics and Chemistry (APC) group at Nano Center Indonesia (NCI), a research wing of PT Nanotech Indonesia Global Tbk, conducts nanotechnology research and development focusing on innovative product consultancy, nanomaterials characterization, and nano-based applications in semiconductor materials and petroleum extraction.
             </p>
           </div>
@@ -225,7 +225,7 @@ export function PartnershipPage() {
           <p className="text-[#2D9CDB] font-semibold tracking-widest text-sm uppercase mb-2">
             Research network
           </p>
-          <h2 id="collaborators-heading" className="text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
+          <h2 id="collaborators-heading" className="text-2xl font-bold text-[#1E3A5F]">
             Collaborators
           </h2>
         </div>
@@ -234,14 +234,14 @@ export function PartnershipPage() {
           {collaborators.map((collaborator) => (
             <article
               key={collaborator.name}
-              className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-7 hover:shadow-md transition-shadow"
+              className="bg-white rounded-lg border border-gray-200 p-6 sm:p-7 hover:shadow-md transition-shadow"
             >
               <div className="flex flex-col sm:flex-row gap-5">
                 <FallbackImage
                   src={collaborator.portrait}
                   alt={`${collaborator.name}, APC research collaborator`}
                   fallback={getInitials(collaborator.name)}
-                  className="w-24 h-24 rounded-2xl object-cover flex-shrink-0 border border-gray-100"
+                  className="w-24 h-24 rounded-full object-cover flex-shrink-0 border border-gray-200"
                 />
 
                 <div className="min-w-0 flex-1">
@@ -252,7 +252,7 @@ export function PartnershipPage() {
                     {collaborator.affiliation}
                   </p>
 
-                  <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#F4FAFF] border border-[#2D9CDB]/10 p-3">
+                  <div className="mt-5 flex items-center gap-3 rounded-lg bg-[#F0F6FF] border border-gray-200 p-3">
                     <FallbackImage
                       src={collaborator.institutionLogo}
                       alt={`${collaborator.institution} logo`}

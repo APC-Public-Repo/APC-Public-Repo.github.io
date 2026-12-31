@@ -45,17 +45,23 @@ export function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFE]">
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <div
-        className="relative py-20 px-4 overflow-hidden"
-        style={{ backgroundImage: `url(${bannerImg})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
-      >
-        <div className="absolute inset-0 bg-[#1E3A5F]/60" />
-        <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <p className="text-[#2D9CDB] font-semibold tracking-widest text-sm uppercase mb-3">Get in Touch</p>
-          <h1 className="text-white mb-4">Contact APC Research</h1>
-          <p className="text-blue-200 max-w-2xl mx-auto leading-relaxed">
+      <div className="relative bg-[#1E3A5F] overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={bannerImg}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-[#1E3A5F]/60" />
+        </div>
+
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
+          <p className="text-[#7EC8F0] font-semibold tracking-widest text-sm uppercase mb-3">Get in Touch</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">Contact APC Research</h1>
+          <p className="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
             Collaborations, lab visits and student applications all start here.
           </p>
         </div>
@@ -65,7 +71,7 @@ export function ContactPage() {
         <div className="grid lg:grid-cols-5 gap-10">
           {/* Contact Info */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-2xl border border-gray-100 p-7">
+            <div className="bg-white rounded-lg border border-gray-200 p-7">
               <h3 className="text-[#1E3A5F] font-bold mb-5">Contact Information</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
@@ -102,7 +108,7 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-100 p-7">
+            <div className="bg-white rounded-lg border border-gray-200 p-7">
               <h3 className="text-[#1E3A5F] font-bold mb-4">Office Hours</h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
@@ -120,7 +126,7 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-100 p-7">
+            <div className="bg-white rounded-lg border border-gray-200 p-7">
               <h3 className="text-[#1E3A5F] font-bold mb-4">Follow Us</h3>
               <div className="flex gap-3">
                 {[
@@ -144,13 +150,13 @@ export function ContactPage() {
 
           {/* Contact Form */}
           <div className="lg:col-span-3">
-            <div className="bg-white rounded-2xl border border-gray-100 p-8">
+            <div className="bg-white rounded-lg border border-gray-200 p-8">
               {status === 'handedOff' ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mb-4">
-                    <CheckCircle size={32} className="text-green-500" />
+                  <div className="w-16 h-16 bg-[#F0F6FF] rounded-full flex items-center justify-center mb-4">
+                    <CheckCircle size={32} className="text-[#2D9CDB]" />
                   </div>
-                  <h3 className="text-[#1E3A5F] font-bold text-xl mb-2">Your draft is ready</h3>
+                  <h3 className="text-[#1E3A5F] font-bold text-lg mb-2">Your draft is ready</h3>
                   <p className="text-gray-600 max-w-sm">
                     Your mail app just opened with this message addressed to{' '}
                     <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#2D9CDB] hover:underline">{CONTACT_EMAIL}</a>.
@@ -163,14 +169,14 @@ export function ContactPage() {
                   </p>
                   <button
                     onClick={() => { setStatus('editing'); setForm(emptyForm); }}
-                    className="mt-6 px-6 py-2.5 bg-[#2D9CDB] text-white rounded-full text-sm font-semibold hover:bg-[#1E3A5F] transition-colors"
+                    className="mt-6 px-6 py-3 bg-[#2D9CDB] text-white rounded-lg text-sm font-semibold hover:bg-[#1E3A5F] transition-colors"
                   >
                     Write Another Message
                   </button>
                 </div>
               ) : (
                 <>
-                  <h3 className="text-[#1E3A5F] font-bold text-xl mb-6">Send a Message</h3>
+                  <h3 className="text-[#1E3A5F] font-bold text-lg mb-6">Send a Message</h3>
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
@@ -244,7 +250,7 @@ export function ContactPage() {
 
                     <button
                       type="submit"
-                      className="flex items-center justify-center gap-2 w-full py-3 bg-[#1E3A5F] text-white rounded-full font-semibold hover:bg-[#2D9CDB] transition-colors"
+                      className="flex items-center justify-center gap-2 w-full py-3 bg-[#1E3A5F] text-white rounded-lg font-semibold hover:bg-[#2D9CDB] transition-colors"
                     >
                       Open in Mail App <Send size={15} />
                     </button>
@@ -260,7 +266,7 @@ export function ContactPage() {
         </div>
 
         {/* Map */}
-        <div className="mt-10 bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div className="mt-10 bg-white rounded-lg border border-gray-200 overflow-hidden">
           <div className="bg-[#F0F6FF] h-56 flex items-center justify-center">
             <div className="text-center">
               <MapPin size={36} className="text-[#2D9CDB] mx-auto mb-2" />
@@ -270,7 +276,7 @@ export function ContactPage() {
                 href="https://maps.google.com/?q=Nano+Center+Indonesia+Puspiptek+Tangerang"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-3 px-4 py-1.5 bg-[#2D9CDB] text-white text-xs rounded-full hover:bg-[#1E3A5F] transition-colors"
+                className="inline-block mt-3 px-4 py-1.5 bg-[#2D9CDB] text-white text-xs rounded-lg hover:bg-[#1E3A5F] transition-colors"
               >
                 Open in Google Maps
               </a>
